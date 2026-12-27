@@ -38,6 +38,8 @@ ddev add-on get ddev/ddev-phpmyadmin
 ddev restart
 ```
 
+Use version 5.2.0 or later of the Debian-based `phpmyadmin` image. The add-on doesn't support the `fpm` and `fpm-alpine` tags.
+
 Make sure to commit the `.ddev/.env.phpmyadmin` file to version control.
 
 All customization options (use with caution):
