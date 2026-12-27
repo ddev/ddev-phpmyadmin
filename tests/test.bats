@@ -92,13 +92,13 @@ teardown() {
 
   run ddev add-on get "${DIR}"
   assert_success
-  assert_file_contains .ddev/docker-compose.phpmyadmin_norouter.yaml " 127.0.0.1:8036:80"
+  assert_file_contains .ddev/docker-compose.phpmyadmin_norouter.yaml " 127.0.0.1:8036:8080"
 
   run ddev config --bind-all-interfaces
   assert_success
   run ddev add-on get "${DIR}"
   assert_success
-  assert_file_contains .ddev/docker-compose.phpmyadmin_norouter.yaml " 0.0.0.0:8036:80"
+  assert_file_contains .ddev/docker-compose.phpmyadmin_norouter.yaml " 0.0.0.0:8036:8080"
 }
 
 # bats test_tags=release
