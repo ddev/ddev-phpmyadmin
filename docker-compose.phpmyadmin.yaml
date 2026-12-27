@@ -2,7 +2,7 @@
 services:
   phpmyadmin:
     container_name: ddev-${DDEV_SITENAME}-phpmyadmin
-    image: ${PHPMYADMIN_DOCKER_IMAGE:-phpmyadmin:5}-${DDEV_SITENAME}-phpmyadmin-built
+    image: ${PHPMYADMIN_DOCKER_IMAGE:-phpmyadmin:5.2}-${DDEV_SITENAME}-phpmyadmin-built
     build:
       # Add the host user, and let it write where the image's entrypoint
       # and phpMyAdmin write their configuration.
@@ -17,7 +17,7 @@ services:
           getent passwd "$${uid}" >/dev/null || useradd -l -m -s /bin/bash -u "$${uid}" -g "$${gid}" "$${username}"; \
           chown -R "$${uid}:$${gid}" /etc/phpmyadmin /etc/apache2 "$${PHP_INI_DIR}/conf.d"
       args:
-        PHPMYADMIN_DOCKER_IMAGE: ${PHPMYADMIN_DOCKER_IMAGE:-phpmyadmin:5}
+        PHPMYADMIN_DOCKER_IMAGE: ${PHPMYADMIN_DOCKER_IMAGE:-phpmyadmin:5.2}
         username: ${DDEV_USER}
         uid: ${DDEV_UID}
         gid: ${DDEV_GID}

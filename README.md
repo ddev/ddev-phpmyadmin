@@ -33,12 +33,10 @@ After installation, make sure to commit the `.ddev` directory to version control
 To change the Docker image:
 
 ```sh
-ddev dotenv set .ddev/.env.phpmyadmin --phpmyadmin-docker-image=phpmyadmin:5
+ddev dotenv set .ddev/.env.phpmyadmin --phpmyadmin-docker-image=phpmyadmin:5.2
 ddev add-on get ddev/ddev-phpmyadmin
 ddev restart
 ```
-
-Use version 5.2.0 or later of the Debian-based `phpmyadmin` image. The add-on doesn't support the `fpm` and `fpm-alpine` tags.
 
 Make sure to commit the `.ddev/.env.phpmyadmin` file to version control.
 
@@ -46,7 +44,7 @@ All customization options (use with caution):
 
 | Variable | Flag | Default |
 | -------- | ---- | ------- |
-| `PHPMYADMIN_DOCKER_IMAGE` | `--phpmyadmin-docker-image` | `phpmyadmin:5` |
+| `PHPMYADMIN_DOCKER_IMAGE` | `--phpmyadmin-docker-image` | `phpmyadmin:5.2` |
 
 ## Credits
 
