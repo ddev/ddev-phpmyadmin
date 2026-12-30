@@ -82,6 +82,25 @@ teardown() {
   health_checks
 }
 
+@test "without the router, port 8036 listens on localhost unless bind_all_interfaces is set" {
+  set -eu -o pipefail
+
+  # Use a separate global config, to keep the user's own as it is
+  export DDEV_XDG_CONFIG_HOME="${TESTDIR}/global"
+  run ddev config global --omit-containers=ddev-router
+  assert_success
+
+  run ddev add-on get "${DIR}"
+  assert_success
+  assert_file_contains .ddev/docker-compose.phpmyadmin_norouter.yaml " 127.0.0.1:8036:8080"
+
+  run ddev config --bind-all-interfaces
+  assert_success
+  run ddev add-on get "${DIR}"
+  assert_success
+  assert_file_contains .ddev/docker-compose.phpmyadmin_norouter.yaml " 0.0.0.0:8036:8080"
+}
+
 # bats test_tags=release
 @test "install from release" {
   set -eu -o pipefail

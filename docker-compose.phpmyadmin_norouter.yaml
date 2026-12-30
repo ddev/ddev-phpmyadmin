@@ -1,4 +1,5 @@
 #ddev-generated
 # If omit_containers[ddev-router] then this file will be replaced
-# with another with a `ports` statement to directly expose port 80 to 8036
+# with another with a `ports` statement to publish port 8080 as 127.0.0.1:8036,
+# or as 0.0.0.0:8036 if the project has bind_all_interfaces: true
 services: {}

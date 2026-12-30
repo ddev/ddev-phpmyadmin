@@ -18,8 +18,10 @@ ddev_version_constraint: '>= v1.24.10'
 post_install_actions:
   - |
     #ddev-description:If router disabled, directly expose port
+    # Listen only on localhost, as DDEV does for the ports it publishes itself
+    bind_ip={{ if .DdevProjectConfig.bind_all_interfaces }}0.0.0.0{{ else }}127.0.0.1{{ end }}
     if ( {{ contains "ddev-router" (list .DdevGlobalConfig.omit_containers | toString) }} ); then
-      printf "#ddev-generated\nservices:\n  phpmyadmin:\n    ports:\n      - 8036:80\n" > docker-compose.phpmyadmin_norouter.yaml
+      printf "#ddev-generated\nservices:\n  phpmyadmin:\n    ports:\n      - %s:8036:8080\n" "${bind_ip}" > docker-compose.phpmyadmin_norouter.yaml
     fi
   - |
     echo "You can now use 'ddev phpmyadmin' to launch PhpMyAdmin"

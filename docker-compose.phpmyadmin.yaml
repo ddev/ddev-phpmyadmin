@@ -11,16 +11,18 @@ services:
     volumes:
       - ".:/mnt/ddev_config:ro"
     expose:
-      - "80"
+      - "8080"
     environment:
+      # A normal user can't always listen on port 80
+      - APACHE_PORT=8080
       - PMA_USER=root
       - PMA_PASSWORD=root
       - PMA_HOST=db
       - PMA_PORT=3306
       - VIRTUAL_HOST=$DDEV_HOSTNAME
       - UPLOAD_LIMIT=4000M
-      - HTTP_EXPOSE=8036:80
-      - HTTPS_EXPOSE=8037:80
+      - HTTP_EXPOSE=8036:8080
+      - HTTPS_EXPOSE=8037:8080
     depends_on:
       db:
         condition: service_healthy
