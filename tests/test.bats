@@ -57,6 +57,29 @@ health_checks() {
   assert_output --partial "FULLURL https://${PROJNAME}.ddev.site:8037"
 }
 
+host_user_checks() {
+  # The container itself runs as the host user, not only Apache
+  run docker inspect --format '{{.Config.User}}' "ddev-${PROJNAME}-phpmyadmin"
+  assert_success
+  assert_output "$(id -u):$(id -g)"
+
+  # Every Apache process runs as the host user
+  run docker exec "ddev-${PROJNAME}-phpmyadmin" bash -c 'for pid in $(grep -lx apache2 /proc/[0-9]*/comm); do stat -c %u:%g "${pid%/comm}"; done | sort -u'
+  assert_success
+  assert_output "$(id -u):$(id -g)"
+
+  # The image's entrypoint could still write its config
+  run docker exec "ddev-${PROJNAME}-phpmyadmin" test -s /etc/phpmyadmin/config.secret.inc.php
+  assert_success
+
+  # Apache can write its access log
+  run ddev logs -s phpmyadmin
+  assert_success
+  assert_output --partial "GET / HTTP/1.1"
+  refute_output --partial "Permission denied"
+  refute_output --partial "not permitted"
+}
+
 teardown() {
   set -eu -o pipefail
   ddev delete -Oy "${PROJNAME}" >/dev/null 2>&1
@@ -80,6 +103,7 @@ teardown() {
   assert_success
 
   health_checks
+  host_user_checks
 }
 
 @test "without the router, port 8036 listens on localhost unless bind_all_interfaces is set" {
@@ -133,4 +157,5 @@ teardown() {
   assert_success
 
   health_checks
+  host_user_checks
 }
